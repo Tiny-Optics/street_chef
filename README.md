@@ -1,2 +1,177 @@
-# street_chef
-street chef application. this includes backend and frontend
+# StreetChef
+
+> **Experience a taste of home.**
+
+StreetChef is a mobile-first, web-based food-tech platform that connects local home chefs ("StreetChefs") with consumers ("Eaters"), fostering community through authentic, home-cooked cuisine.
+
+---
+
+## 🎯 Vision
+
+StreetChef empowers home chefs to turn their kitchens into viable businesses by fostering community through cuisine, building a bridge between tradition and technology.
+
+## 🚀 Mission
+
+StreetChef lays the groundwork for a decentralised, community-powered food economy. We do this by equipping local chefs through our platform, celebrating home-grown cuisine and delivering wholesome home cooked meals to every doorstep. This allows us to connect people through cuisine, culture & community.
+
+## 🌟 Purpose
+
+StreetChefs in every community, across every culture.
+
+---
+
+## 💡 Core Values
+
+- **Service** - We believe in leading by serving. And service is our way of life.
+- **Hospitality** - Just like service, hospitality brings care and empathy to all we do.
+- **Trust** - Building authentic relationships with our community.
+- **Ubuntu** - I am because we are - fostering collective success.
+
+---
+
+## 📱 Platform Overview
+
+### For Eaters
+
+- Discover and order meals from local chefs
+- Filter by cuisine, dietary needs, or location
+- Pay securely and track orders in real-time
+- Review and rate meals and chefs
+- Experience authentic, home-cooked food delivered to your doorstep
+
+### For Chefs (StreetChefs)
+
+- Create a profile and share your culinary story
+- List meals with photos, descriptions, and pricing
+- Manage orders and availability
+- Complete food safety verification
+- Get paid securely for your culinary creations
+- Build a local customer base
+
+---
+
+## 🎯 Target Market
+
+StreetChef serves individuals and families who desire authentic, convenient, and healthy home-cooked meals:
+
+- **Busy professionals** seeking quality meals without the time commitment
+- **Students** looking for affordable, nutritious home-style cooking
+- **Families** wanting variety and convenience
+- **Health-conscious eaters** prioritizing wholesome, home-cooked meals
+
+---
+
+## 💰 Revenue Streams
+
+### Primary Model
+Commission fee charged to chefs on successful orders
+
+### Secondary Streams
+- **Subscription Model**: Optional premium features for eaters
+- **B2B Offering**: Corporate catering and meal plans
+- **Affiliate Marketplace**: Cookware, tools, and branded attire
+
+---
+
+## 🤝 Key Partnerships
+
+### Logistics
+**GreenRiders** - Eco-friendly, last-mile delivery services
+
+### Payment Gateways
+Secure payment integration with platforms such as:
+- Stripe
+- Paystack
+- Yoco
+
+### Retail Collaborations
+Exploring partnerships with culinary brands:
+- Yuppiechef
+- @Home
+
+---
+
+## 👥 The Team
+
+### Directors
+
+**Austin Le Roux** - *Chief Technology Officer*  
+Manages the platform's engineering and digital strategy.
+
+**Ashley Idas** - *Director of User & Brand Experience*  
+Focuses on building the user community through authentic relationships and storytelling.
+
+**Ntando Lurwengu** - *Director of Supply Chain & Platform Operations*  
+Oversees the entire ecosystem, from the chef to the eater.
+
+**Tino Shereni** - *Director of Community & Admin Operations*  
+Leads chef onboarding, customer engagement, and strategic partnerships.
+
+**Jason Tomlinson** - *Director of Culinary Standards & Brand Content*  
+Manages food safety standards and the brand's culinary narrative.
+
+### Operational & Support Team
+
+**Lao Oni** - *Frontend Developer*  
+Designs and develops a visually intuitive and responsive user interface for both eaters and chefs.
+
+**Ryan Makoni** - *Backend Developer & Security Lead*  
+Builds robust backend systems and APIs while overseeing data protection and infrastructure security.
+
+**Nadeem Dante** - *UI/UX Designer*  
+Designs and refines the user interface to ensure the platform is intuitive, visually appealing, and optimized for an exceptional user experience.
+
+---
+
+## 🛠️ Technical Stack
+
+This repository contains both the backend and frontend components of the StreetChef platform.
+
+### Backend
+- Robust API architecture
+- Secure data handling and encryption
+- Integration with payment gateways
+- Real-time order tracking
+- Chef and eater management systems
+
+### Frontend
+- Mobile-first responsive design
+- Intuitive user interface
+- Real-time updates
+- Seamless payment experience
+
+---
+
+## 📦 Project Structure
+
+```
+street_chef/
+├── backend/          # Backend services and APIs
+├── frontend/         # Frontend application
+├── docs/             # Documentation
+└── README.md         # This file
+```
+
+---
+
+## 🚦 Getting Started
+
+*Documentation for setup and deployment coming soon.*
+
+---
+
+## 📄 License
+
+*License information to be added.*
+
+---
+
+## 📞 Contact
+
+For more information about StreetChef, please reach out to our team.
+
+---
+
+**Built with ❤️ by the StreetChef Team**
+
+*Connecting communities through cuisine, one meal at a time.*
