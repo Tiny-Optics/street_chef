@@ -43,12 +43,12 @@ services:
       # Exclude tmp directory where Air builds the binary
       - /app/tmp
 
-  # React Native / Expo Frontend
-  frontend:
+  # Frontend - Eater App
+  frontend-eater:
     build:
-      context: ./frontend
+      context: ./frontend-eater
       dockerfile: Dockerfile
-    container_name: street_chef_frontend
+    container_name: street_chef_frontend_eater
     restart: unless-stopped
     ports:
       - "8081:8081"   # Metro bundler
@@ -60,7 +60,61 @@ services:
       - REACT_NATIVE_PACKAGER_HOSTNAME=${HOST_IP:-localhost}
     volumes:
       # Mount source code for hot reload
-      - ./frontend:/app
+      - ./frontend-eater:/app
+      # Exclude node_modules to prevent conflicts
+      - /app/node_modules
+      - /app/.expo
+    networks:
+      - street_chef_network
+    stdin_open: true
+    tty: true
+
+  # Frontend - Chef App
+  frontend-chef:
+    build:
+      context: ./frontend-chef
+      dockerfile: Dockerfile
+    container_name: street_chef_frontend_chef
+    restart: unless-stopped
+    ports:
+      - "8082:8082"   # Metro bundler
+      - "19010:19010" # Expo dev server
+      - "19011:19011" # Expo dev tools
+      - "19012:19012" # Expo web server
+    environment:
+      - EXPO_DEVTOOLS_LISTEN_ADDRESS=0.0.0.0
+      - REACT_NATIVE_PACKAGER_HOSTNAME=${HOST_IP:-localhost}
+      - RCT_METRO_PORT=8082
+    volumes:
+      # Mount source code for hot reload
+      - ./frontend-chef:/app
+      # Exclude node_modules to prevent conflicts
+      - /app/node_modules
+      - /app/.expo
+    networks:
+      - street_chef_network
+    stdin_open: true
+    tty: true
+
+  # Frontend - Admin App
+  frontend-admin:
+    build:
+      context: ./frontend-admin
+      dockerfile: Dockerfile
+    container_name: street_chef_frontend_admin
+    restart: unless-stopped
+    ports:
+      - "8083:8083"   # Metro bundler
+      - "19020:19020" # Expo dev server
+      - "19021:19021" # Expo dev tools
+      - "19022:19022" # Expo web server
+    environment:
+      - EXPO_DEVTOOLS_LISTEN_ADDRESS=0.0.0.0
+      - REACT_NATIVE_PACKAGER_HOSTNAME=${HOST_IP:-localhost}
+      - RCT_METRO_PORT=8083
+    volumes:
+      # Mount source code for hot reload
+      - ./frontend-admin:/app
       # Exclude node_modules to prevent conflicts
       - /app/node_modules
       - /app/.expo
@@ -76,4 +130,3 @@ networks:
 volumes:
   mongo_data:
   go-modules:
-
