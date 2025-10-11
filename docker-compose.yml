@@ -1,0 +1,79 @@
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:latest
+    container_name: street_chef_mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${BLUEPRINT_DB_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${BLUEPRINT_DB_ROOT_PASSWORD}
+    ports:
+      - "${BLUEPRINT_DB_PORT}:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - street_chef_network
+
+  # Go Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: development  # Use development stage for hot reload
+    container_name: street_chef_backend
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - APP_ENV=development
+      - BLUEPRINT_DB_HOST=mongodb
+      - BLUEPRINT_DB_PORT=27017
+      - BLUEPRINT_DB_USERNAME=${BLUEPRINT_DB_USERNAME}
+      - BLUEPRINT_DB_ROOT_PASSWORD=${BLUEPRINT_DB_ROOT_PASSWORD}
+    depends_on:
+      - mongodb
+    networks:
+      - street_chef_network
+    volumes:
+      # Mount source code for hot reload with Air
+      - ./backend:/app
+      # Cache Go modules to speed up builds
+      - go-modules:/go/pkg/mod
+      # Exclude tmp directory where Air builds the binary
+      - /app/tmp
+
+  # React Native / Expo Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: street_chef_frontend
+    restart: unless-stopped
+    ports:
+      - "8081:8081"   # Metro bundler
+      - "19000:19000" # Expo dev server
+      - "19001:19001" # Expo dev tools
+      - "19002:19002" # Expo web server
+    environment:
+      - EXPO_DEVTOOLS_LISTEN_ADDRESS=0.0.0.0
+      - REACT_NATIVE_PACKAGER_HOSTNAME=${HOST_IP:-localhost}
+    volumes:
+      # Mount source code for hot reload
+      - ./frontend:/app
+      # Exclude node_modules to prevent conflicts
+      - /app/node_modules
+      - /app/.expo
+    networks:
+      - street_chef_network
+    stdin_open: true
+    tty: true
+
+networks:
+  street_chef_network:
+    driver: bridge
+
+volumes:
+  mongo_data:
+  go-modules:
+

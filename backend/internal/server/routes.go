@@ -11,7 +11,12 @@ func (s *Server) RegisterRoutes() http.Handler {
 	r := gin.Default()
 
 	r.Use(cors.New(cors.Config{
-		AllowOrigins:     []string{"http://localhost:5173"}, // Add your frontend URL
+		// Allow requests from any origin on local network for mobile development
+		AllowOriginFunc: func(origin string) bool {
+			// Allow localhost (for web testing)
+			// Allow any IP address on local network (for mobile testing)
+			return true // In production, restrict this to specific domains
+		},
 		AllowMethods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"},
 		AllowHeaders:     []string{"Accept", "Authorization", "Content-Type"},
 		AllowCredentials: true, // Enable cookies/auth

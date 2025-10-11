@@ -128,17 +128,17 @@ Designs and refines the user interface to ensure the platform is intuitive, visu
 This repository contains both the backend and frontend components of the StreetChef platform.
 
 ### Backend
-- Robust API architecture
-- Secure data handling and encryption
-- Integration with payment gateways
-- Real-time order tracking
-- Chef and eater management systems
+- **Language**: Go 1.24.4
+- **Framework**: Gin (HTTP web framework)
+- **Database**: MongoDB
+- **API**: RESTful architecture
+- **Features**: Secure data handling, real-time order tracking, payment gateway integration
 
 ### Frontend
-- Mobile-first responsive design
-- Intuitive user interface
-- Real-time updates
-- Seamless payment experience
+- **Framework**: React Native (Expo)
+- **Platform**: iOS, Android, and Web
+- **UI**: Mobile-first responsive design
+- **Features**: Real-time updates, seamless payment experience
 
 ---
 
@@ -146,9 +146,12 @@ This repository contains both the backend and frontend components of the StreetC
 
 ```
 street_chef/
-├── backend/          # Backend services and APIs
-├── frontend/         # Frontend application
+├── backend/          # Go backend services and APIs
+├── frontend/         # React Native/Expo frontend application
 ├── docs/             # Documentation
+├── docker-compose.yml # Docker orchestration
+├── QUICKSTART.md     # Quick start guide
+├── DOCKER_SETUP.md   # Detailed Docker setup guide
 └── README.md         # This file
 ```
 
@@ -156,7 +159,40 @@ street_chef/
 
 ## 🚦 Getting Started
 
-*Documentation for setup and deployment coming soon.*
+### Quick Start with Docker (Recommended)
+
+Get the entire application running in 3 steps:
+
+```bash
+# 1. Start all services (backend + frontend + database)
+docker-compose up --build
+
+# 2. Open in browser for web testing
+# Visit: http://localhost:19002
+
+# 3. For mobile testing, scan the QR code with Expo Go app
+```
+
+📚 **Documentation:**
+- [Quick Start Guide](./QUICKSTART.md) - Get running in 3 steps
+- [Docker Setup Guide](./DOCKER_SETUP.md) - Comprehensive setup for web and mobile
+- [Hot Reload Guide](./HOT_RELOAD_GUIDE.md) - How hot reload works for backend & frontend
+
+### Development Without Docker
+
+**Backend:**
+```bash
+cd backend
+go mod download
+go run cmd/api/main.go
+```
+
+**Frontend:**
+```bash
+cd frontend
+npm install
+npm start
+```
 
 ---
 
