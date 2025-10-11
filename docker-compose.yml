@@ -46,9 +46,9 @@ services:
   # React Native / Expo Frontend
   frontend:
     build:
-      context: ./frontend
+      context: ./frontend-eater
       dockerfile: Dockerfile
-    container_name: street_chef_frontend
+    container_name: street_chef_frontend_eater
     restart: unless-stopped
     ports:
       - "8081:8081"   # Metro bundler
