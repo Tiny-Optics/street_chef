@@ -134,11 +134,14 @@ This repository contains both the backend and frontend components of the StreetC
 - **API**: RESTful architecture
 - **Features**: Secure data handling, real-time order tracking, payment gateway integration
 
-### Frontend
+### Frontends (3 Applications)
 - **Framework**: React Native (Expo)
 - **Platform**: iOS, Android, and Web
 - **UI**: Mobile-first responsive design
-- **Features**: Real-time updates, seamless payment experience
+- **Applications**:
+  - **Eater App** - Customer-facing application
+  - **Chef App** - Chef dashboard and management
+  - **Admin App** - Administrative panel
 
 ---
 
@@ -146,13 +149,16 @@ This repository contains both the backend and frontend components of the StreetC
 
 ```
 street_chef/
-├── backend/          # Go backend services and APIs
-├── frontend/         # React Native/Expo frontend application
-├── docs/             # Documentation
-├── docker-compose.yml # Docker orchestration
-├── QUICKSTART.md     # Quick start guide
-├── DOCKER_SETUP.md   # Detailed Docker setup guide
-└── README.md         # This file
+├── backend/              # Go backend services and APIs
+├── frontend-eater/       # Eater app (customer)
+├── frontend-chef/        # Chef app (chef dashboard)
+├── frontend-admin/       # Admin app (admin panel)
+├── docs/                 # Documentation
+├── docker-compose.yml    # Docker orchestration
+├── QUICKSTART.md         # Quick start guide
+├── MULTI_FRONTEND_GUIDE.md # Multi-frontend setup guide
+├── DOCKER_SETUP.md       # Detailed Docker setup guide
+└── README.md             # This file
 ```
 
 ---
@@ -164,17 +170,21 @@ street_chef/
 Get the entire application running in 3 steps:
 
 ```bash
-# 1. Start all services (backend + frontend + database)
+# 1. Start all services (backend + 3 frontends + database)
 docker-compose up --build
 
 # 2. Open in browser for web testing
-# Visit: http://localhost:19002
+# Eater App:  http://localhost:8081
+# Chef App:   http://localhost:8082
+# Admin App:  http://localhost:8083
 
 # 3. For mobile testing, scan the QR code with Expo Go app
+# Each app generates its own QR code in the logs
 ```
 
 📚 **Documentation:**
 - [Quick Start Guide](./QUICKSTART.md) - Get running in 3 steps
+- [Multi-Frontend Guide](./MULTI_FRONTEND_GUIDE.md) - Managing 3 frontend apps
 - [Docker Setup Guide](./DOCKER_SETUP.md) - Comprehensive setup for web and mobile
 - [Hot Reload Guide](./HOT_RELOAD_GUIDE.md) - How hot reload works for backend & frontend
 
@@ -187,11 +197,16 @@ go mod download
 go run cmd/api/main.go
 ```
 
-**Frontend:**
+**Frontends:**
 ```bash
-cd frontend
-npm install
-npm start
+# Eater App
+cd frontend-eater && npm install && npm start
+
+# Chef App
+cd frontend-chef && npm install && npm start
+
+# Admin App
+cd frontend-admin && npm install && npm start
 ```
 
 ---
