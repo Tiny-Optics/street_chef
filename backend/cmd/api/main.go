@@ -56,3 +56,7 @@ func main() {
 	<-done
 	log.Println("Graceful shutdown complete.")
 }
+
+func test() string {
+	return "hello"
+}
