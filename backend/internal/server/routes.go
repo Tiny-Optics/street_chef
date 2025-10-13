@@ -3,6 +3,8 @@ package server
 import (
 	"net/http"
 
+	"backend/internal/middleware"
+
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )
@@ -21,6 +23,9 @@ func (s *Server) RegisterRoutes() http.Handler {
 		AllowHeaders:     []string{"Accept", "Authorization", "Content-Type"},
 		AllowCredentials: true, // Enable cookies/auth
 	}))
+
+	//apply global rate limiter
+	r.Use(middleware.RateLimitMiddleware(middleware.GlobalLimiter))
 
 	r.GET("/", s.HelloWorldHandler)
 
