@@ -12,6 +12,11 @@ import (
 func (s *Server) RegisterRoutes() http.Handler {
 	r := gin.Default()
 
+	//apply global rate limiter
+	r.Use(middleware.RateLimitMiddleware(middleware.GlobalLimiter))
+	//apply request logger
+	r.Use(middleware.RequestLogger())
+
 	r.Use(cors.New(cors.Config{
 		// Allow requests from any origin on local network for mobile development
 		AllowOriginFunc: func(origin string) bool {
@@ -23,9 +28,6 @@ func (s *Server) RegisterRoutes() http.Handler {
 		AllowHeaders:     []string{"Accept", "Authorization", "Content-Type"},
 		AllowCredentials: true, // Enable cookies/auth
 	}))
-
-	//apply global rate limiter
-	r.Use(middleware.RateLimitMiddleware(middleware.GlobalLimiter))
 
 	r.GET("/", s.HelloWorldHandler)
 
