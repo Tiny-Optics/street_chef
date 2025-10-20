@@ -14,6 +14,7 @@ import (
 
 type Service interface {
 	Health() map[string]string
+	GetDB() *mongo.Database
 }
 
 type service struct {
@@ -50,4 +51,8 @@ func (s *service) Health() map[string]string {
 	return map[string]string{
 		"message": "It's healthy",
 	}
+}
+
+func (s *service) GetDB() *mongo.Database {
+	return s.db.Database(os.Getenv("BLUEPRINT_DB_DATABASE"))
 }

@@ -3,6 +3,7 @@ package server
 import (
 	"net/http"
 
+	"backend/internal/handlers"
 	"backend/internal/middleware"
 
 	"github.com/gin-contrib/cors"
@@ -29,9 +30,21 @@ func (s *Server) RegisterRoutes() http.Handler {
 		AllowCredentials: true, // Enable cookies/auth
 	}))
 
+	//auth handeler
+	authHandler := handlers.NewAuthHandler(s.db.GetDB())
+
 	r.GET("/", s.HelloWorldHandler)
 
 	r.GET("/health", s.healthHandler)
+
+	api := r.Group("/api/")
+	{
+		auth := api.Group("/auth")
+		auth.Use(middleware.RateLimitMiddleware(middleware.AuthLimiter))
+		{
+			auth.POST("/register", authHandler.Register)
+		}
+	}
 
 	return r
 }
