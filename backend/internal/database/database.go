@@ -14,6 +14,7 @@ import (
 
 type Service interface {
 	Health() map[string]string
+	GetDB() *mongo.Database
 }
 
 type service struct {
@@ -21,13 +22,23 @@ type service struct {
 }
 
 var (
-	host = os.Getenv("BLUEPRINT_DB_HOST")
-	port = os.Getenv("BLUEPRINT_DB_PORT")
-	//database = os.Getenv("BLUEPRINT_DB_DATABASE")
+	host     = os.Getenv("BLUEPRINT_DB_HOST")
+	port     = os.Getenv("BLUEPRINT_DB_PORT")
+	database = os.Getenv("BLUEPRINT_DB_DATABASE")
+	username = os.Getenv("BLUEPRINT_DB_USERNAME")
+	password = os.Getenv("BLUEPRINT_DB_ROOT_PASSWORD")
 )
 
 func New() Service {
-	client, err := mongo.Connect(context.Background(), options.Client().ApplyURI(fmt.Sprintf("mongodb://%s:%s", host, port)))
+
+	var uri string
+	if username != "" && password != "" {
+		uri = fmt.Sprintf("mongodb://%s:%s@%s:%s/%s?authSource=admin",
+			username, password, host, port, database)
+	} else {
+		uri = fmt.Sprintf("mongodb://%s:%s", host, port)
+	}
+	client, err := mongo.Connect(context.Background(), options.Client().ApplyURI(uri))
 
 	if err != nil {
 		log.Fatal(err)
@@ -50,4 +61,8 @@ func (s *service) Health() map[string]string {
 	return map[string]string{
 		"message": "It's healthy",
 	}
+}
+
+func (s *service) GetDB() *mongo.Database {
+	return s.db.Database(database)
 }
