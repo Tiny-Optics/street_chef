@@ -91,7 +91,8 @@ func (h *AuthHandler) Register(c *gin.Context) {
 	if err != mongo.ErrNoDocuments {
 		//we have some other databse error
 		c.JSON(http.StatusInternalServerError, gin.H{
-			"error": "Database error",
+			"error":   "Database error",
+			"details": err.Error(),
 		})
 		return
 	}
