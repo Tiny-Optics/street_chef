@@ -83,7 +83,7 @@ func RequireRole(allowedRoles ...string) gin.HandlerFunc {
 
 		if !roleAllowed {
 			c.JSON(http.StatusForbidden, gin.H{
-				"error":         "Forbidden: insufficient permisions",
+				"error":         "Forbidden: insufficient permissions",
 				"required_role": allowedRoles,
 				"your_role":     claims.Role,
 			})
@@ -91,7 +91,7 @@ func RequireRole(allowedRoles ...string) gin.HandlerFunc {
 			return
 		}
 
-		c.Set("userID", claims.ID)
+		c.Set("userID", claims.UserID)
 		c.Set("userRole", claims.Role)
 
 		c.Next()

@@ -107,7 +107,7 @@ func (u *User) IsEmailVerified() bool {
 // Reusable for any token expiry check
 func (u *User) IsTokenExpired(expiresAt *time.Time) bool {
 	if expiresAt == nil {
-		return false
+		return true
 	}
 	return time.Now().After(*expiresAt)
 }

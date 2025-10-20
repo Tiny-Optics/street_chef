@@ -82,7 +82,7 @@ func (h *AuthHandler) Register(c *gin.Context) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	var existingUser models.User
-	err := usersCollection.FindOne(ctx, bson.M{"email": req.Email, "phone": req.Phone}).Decode(&existingUser)
+	err := usersCollection.FindOne(ctx, bson.M{"$or": []bson.M{{"email": req.Email}, {"phone": req.Phone}}}).Decode(&existingUser)
 	if err == nil {
 		//user exists in database
 		c.JSON(http.StatusConflict, gin.H{
@@ -161,7 +161,7 @@ func (h *AuthHandler) Register(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusCreated, gin.H{
-		"message": "Registration succesful",
+		"message": "Registration successful",
 		"data": AuthResponse{
 			AccessToken:  accessToken,
 			RefreshToken: refreshToken,
@@ -219,7 +219,7 @@ func (h *AuthHandler) Login(c *gin.Context) {
 		orConditions = append(orConditions, bson.M{"phone": *req.Phone})
 	}
 
-	query["&or"] = orConditions
+	query["$or"] = orConditions
 
 	var user models.User
 
@@ -305,7 +305,7 @@ func (h *AuthHandler) Login(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, gin.H{
-		"message": "Login succesful",
+		"message": "Login successful",
 		"data": AuthResponse{
 			AccessToken:  accessToken,
 			RefreshToken: refreshToken,
