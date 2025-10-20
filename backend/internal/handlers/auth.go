@@ -4,6 +4,8 @@ import (
 	"backend/internal/auth"
 	"backend/internal/models"
 	"context"
+	"errors"
+	"log"
 	"net/http"
 	"time"
 
@@ -164,6 +166,150 @@ func (h *AuthHandler) Register(c *gin.Context) {
 			AccessToken:  accessToken,
 			RefreshToken: refreshToken,
 			User:         userToProfile(user),
+		},
+	})
+}
+
+//Login handlers
+
+type LoginRequest struct {
+	Email    *string `json:"email"`
+	Phone    *string `json:"phone"`
+	Password string  `json:"password" binding:"required,min=8"`
+}
+
+func (r *LoginRequest) Validate() error {
+	if (r.Email == nil || *r.Email == "") && (r.Phone == nil || *r.Phone == "") {
+		return errors.New("email or phone is required")
+	}
+
+	return nil
+}
+
+func (h *AuthHandler) Login(c *gin.Context) {
+
+	var req LoginRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error":   "invalid request data",
+			"details": err.Error(),
+		})
+		return
+	}
+
+	if err := req.Validate(); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
+
+	usersCollection := h.db.Collection("users")
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	//build mongo db query with $or operator
+	query := bson.M{}
+	orConditions := []bson.M{}
+	if req.Email != nil && *req.Email != "" {
+		orConditions = append(orConditions, bson.M{"email": *req.Email})
+	}
+
+	if req.Phone != nil && *req.Phone != "" {
+		orConditions = append(orConditions, bson.M{"phone": *req.Phone})
+	}
+
+	query["&or"] = orConditions
+
+	var user models.User
+
+	err := usersCollection.FindOne(ctx, query).Decode(&user)
+	if err != nil {
+		if err == mongo.ErrNoDocuments {
+			c.JSON(http.StatusUnauthorized, gin.H{
+				"error": "Invalid credentials",
+			})
+			return
+		}
+		//this is a database error
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error":   "Database error",
+			"details": err.Error(),
+		})
+		return
+	}
+
+	if !user.CheckPassword(req.Password) {
+		c.JSON(http.StatusUnauthorized, gin.H{
+			"error": "invalid credentials",
+		})
+		return
+	}
+
+	if !user.CanLogin() {
+		if user.IsSuspended {
+			c.JSON(http.StatusForbidden, gin.H{
+				"error":  "Account is suspended",
+				"reason": user.SuspensionReason,
+			})
+			return
+		}
+
+		c.JSON(http.StatusUnauthorized, gin.H{
+			"error": "Account inactive",
+		})
+		return
+	}
+
+	accessToken, err := auth.GenerateAccessToken(user.ID.Hex(), user.Role)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error":   "could not generate access token",
+			"details": err.Error(),
+		})
+		return
+	}
+
+	refreshToken, err := auth.GenerateRefreshToken(user.ID.Hex())
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error":   "could not generate refresh token",
+			"details": err.Error(),
+		})
+		return
+	}
+
+	//update user and add refresh token
+	user.UpdateLastLogin()
+	user.RemoveExpiredTokens()
+	refreshExpiry := time.Now().Add(168 * time.Hour)
+	user.AddRefreshToken(refreshToken, refreshExpiry)
+
+	//update in database
+	_, err = usersCollection.UpdateOne(
+		ctx,
+		bson.M{"_id": user.ID},
+		bson.M{
+			"$set": bson.M{
+				"last_login":     user.LastLogin,
+				"refresh_tokens": user.RefreshTokens,
+				"updated_at":     time.Now(),
+			},
+		},
+	)
+
+	if err != nil {
+		//token generation succeeded but update failed
+		//still allow login, tokens will work
+		log.Printf("Failed to update user login info: %v", err)
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "Login succesful",
+		"data": AuthResponse{
+			AccessToken:  accessToken,
+			RefreshToken: refreshToken,
+			User:         userToProfile(&user),
 		},
 	})
 }

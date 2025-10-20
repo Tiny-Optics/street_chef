@@ -44,8 +44,8 @@ func HashPassword(password string) (string, error) {
 	return string(bytes), err
 }
 
-func CheckPassword(password string) bool {
-	err := bcrypt.CompareHashAndPassword([]byte(password), []byte(password))
+func (u *User) CheckPassword(password string) bool {
+	err := bcrypt.CompareHashAndPassword([]byte(u.PasswordHash), []byte(password))
 	return err == nil
 }
 
@@ -81,7 +81,7 @@ func (u *User) HasValidRefreshToken(token string) bool {
 	return false
 }
 
-// removes expired tokens
+// removes expired refresh tokens
 func (u *User) RemoveExpiredTokens() {
 	now := time.Now()
 	filtered := []RefreshToken{}

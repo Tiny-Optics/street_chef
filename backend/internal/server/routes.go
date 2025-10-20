@@ -43,6 +43,7 @@ func (s *Server) RegisterRoutes() http.Handler {
 		auth.Use(middleware.RateLimitMiddleware(middleware.AuthLimiter))
 		{
 			auth.POST("/register", authHandler.Register)
+			auth.POST("/login", authHandler.Login)
 		}
 	}
 
