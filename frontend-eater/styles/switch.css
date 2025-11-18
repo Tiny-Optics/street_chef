@@ -1,0 +1,26 @@
+/* Override React Native Switch thumb color on web */
+input[type="checkbox"][role="switch"]::before {
+  background-color: #f4f3f4 !important;
+}
+
+input[type="checkbox"][role="switch"]:checked::before {
+  background-color: #f4f3f4 !important;
+}
+
+/* Alternative selectors for React Native Web Switch */
+input[type="checkbox"].r-appearance-30o5oe::before {
+  background-color: #f4f3f4 !important;
+}
+
+input[type="checkbox"].r-appearance-30o5oe:checked::before {
+  background-color: #f4f3f4 !important;
+}
+
+/* Target all switch checkboxes */
+input[type="checkbox"]::before {
+  background-color: #f4f3f4 !important;
+}
+
+input[type="checkbox"]:checked::before {
+  background-color: #f4f3f4 !important;
+}
